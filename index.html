@@ -1,0 +1,228 @@
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VibeCheck - Devine qui devine ta vibe</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <script type="importmap">
+      {
+        "imports": {
+          "marked": "https://cdn.jsdelivr.net/npm/marked/lib/marked.esm.js",
+          "dompurify": "https://cdn.jsdelivr.net/npm/dompurify/dist/purify.es.min.js"
+        }
+      }
+    </script>
+</head>
+<body>
+    <div class="app">
+        <!-- Hero Section -->
+        <header class="hero">
+            <div class="hero-content">
+                <div class="logo">
+                    <span class="emoji">🔮</span>
+                    <h1>VibeCheck</h1>
+                </div>
+                <p class="tagline">Tes amis te connaissent-ils vraiment ?</p>
+                <button class="cta-button" id="createVibeBtn">
+                    <span>Lancer mon Vibe Check</span>
+                    <span class="sparkle">✨</span>
+                </button>
+            </div>
+            <div class="floating-elements">
+                <div class="float-emoji" style="animation-delay: 0s;">🎵</div>
+                <div class="float-emoji" style="animation-delay: 2s;">🎭</div>
+                <div class="float-emoji" style="animation-delay: 4s;">💭</div>
+                <div class="float-emoji" style="animation-delay: 6s;">✨</div>
+            </div>
+        </header>
+
+        <!-- How it works -->
+        <section class="how-it-works">
+            <h2>Comment ça marche ?</h2>
+            <div class="steps">
+                <div class="step">
+                    <div class="step-icon">1️⃣</div>
+                    <h3>Choisis ta vibe</h3>
+                    <p>Sélectionne un thème et révèle tes goûts secrets</p>
+                </div>
+                <div class="step">
+                    <div class="step-icon">2️⃣</div>
+                    <h3>Partage le mystère</h3>
+                    <p>Poste ton lien sur tes stories et laisse tes amis deviner</p>
+                </div>
+                <div class="step">
+                    <div class="step-icon">3️⃣</div>
+                    <h3>Découvre les résultats</h3>
+                    <p>Vois qui te connaît vraiment et obtiens ton score</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Vibe Creation Form -->
+        <div id="createVibeModal" class="modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2>Crée ton Vibe Check</h2>
+                    <button class="close-btn" id="closeModal">&times;</button>
+                </div>
+                
+                <div class="vibe-form">
+                    <div class="step-progress">
+                        <div class="progress-bar">
+                            <div class="progress-fill" id="progressFill"></div>
+                        </div>
+                        <span id="stepIndicator">Étape 1/3</span>
+                    </div>
+
+                    <!-- Step 1: Choose Theme -->
+                    <div class="form-step active" id="step1">
+                        <h3>Choisis ton thème</h3>
+                        <div class="theme-grid">
+                            <div class="theme-card" data-theme="music">
+                                <div class="theme-icon">🎵</div>
+                                <h4>Ma vibe musicale</h4>
+                                <p>3 sons qui te définissent</p>
+                            </div>
+                            <div class="theme-card" data-theme="movie">
+                                <div class="theme-icon">🎬</div>
+                                <h4>Mon film culte</h4>
+                                <p>Le film qui te représente</p>
+                            </div>
+                            <div class="theme-card" data-theme="food">
+                                <div class="theme-icon">🍕</div>
+                                <h4>Ma bouffe comfort</h4>
+                                <p>Ce que tu manges quand ça va pas</p>
+                            </div>
+                            <div class="theme-card" data-theme="personality">
+                                <div class="theme-icon">✨</div>
+                                <h4>Ma vraie personnalité</h4>
+                                <p>3 mots pour te décrire</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Step 2: Add Content -->
+                    <div class="form-step" id="step2">
+                        <div class="step-content">
+                            <h3 id="selectedThemeTitle">Complète ta vibe</h3>
+                            <div id="contentInputs"></div>
+                        </div>
+                    </div>
+
+                    <!-- Step 3: Personalize -->
+                    <div class="form-step" id="step3">
+                        <h3>Personnalise ton profil</h3>
+                        <div class="profile-setup">
+                            <div class="input-group">
+                                <label>Ton pseudo</label>
+                                <input type="text" id="username" placeholder="Comment tes amis t'appellent ?">
+                            </div>
+                            <div class="input-group">
+                                <label>Ajoute tes amis (optionnel)</label>
+                                <div class="friends-input">
+                                    <input type="text" id="friendInput" placeholder="Nom d'un ami">
+                                    <button type="button" id="addFriend">+</button>
+                                </div>
+                                <div id="friendsList" class="friends-list"></div>
+                                <small>Tes amis pourront voter entre eux pour deviner qui a cette vibe</small>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-actions">
+                        <button class="btn secondary" id="prevBtn" style="display: none;">Retour</button>
+                        <button class="btn primary" id="nextBtn">Suivant</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Vibe Display -->
+        <div id="vibeDisplay" class="vibe-container" style="display: none;">
+            <div class="vibe-card">
+                <div class="vibe-header">
+                    <h2 id="vibeTitle"></h2>
+                    <div class="vibe-author">Par <span id="vibeAuthor"></span></div>
+                </div>
+                
+                <div class="vibe-content" id="vibeContentDisplay"></div>
+                
+                <div class="vibe-actions">
+                    <button class="btn share-btn" id="shareVibeBtn">
+                        <span>Partager sur story</span>
+                        <span>📱</span>
+                    </button>
+                    <button class="btn vote-btn" id="startVoteBtn">
+                        Commencer à voter
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Voting Interface -->
+        <div id="votingInterface" class="voting-container" style="display: none;">
+            <div class="voting-card">
+                <div class="voting-header">
+                    <h3>Qui a cette vibe selon toi ?</h3>
+                    <div class="voting-theme" id="votingTheme"></div>
+                </div>
+                
+                <div class="vibe-preview" id="voteVibeContent"></div>
+                
+                <div class="voting-options">
+                    <h4>Vote pour :</h4>
+                    <div id="votingList" class="vote-list"></div>
+                </div>
+                
+                <button class="btn primary" id="submitVoteBtn" disabled>
+                    Confirmer mon vote
+                </button>
+            </div>
+        </div>
+
+        <!-- Results -->
+        <div id="resultsView" class="results-container" style="display: none;">
+            <div class="results-card">
+                <div class="results-header">
+                    <h2>Résultats de ton Vibe Check</h2>
+                    <div class="score-circle">
+                        <div class="score-value" id="recognitionScore">0%</div>
+                        <div class="score-label">te reconnaissent</div>
+                    </div>
+                </div>
+                
+                <div class="results-content">
+                    <div class="vibe-badge" id="vibeBadge"></div>
+                    <div class="results-breakdown" id="resultsBreakdown"></div>
+                </div>
+                
+                <div class="results-actions">
+                    <button class="btn primary" id="newVibeBtn">Nouveau Vibe Check</button>
+                    <button class="btn secondary" id="shareResultsBtn">Partager les résultats</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Comments Section -->
+        <section class="comments-section" id="commentsSection">
+            <div class="comments-header">
+                <h3>Réactions de la communauté</h3>
+                <button class="btn comment-btn" id="addCommentBtn">
+                    💬 Ajouter une réaction
+                </button>
+            </div>
+            <div class="comments-list" id="commentsList"></div>
+            <div class="load-more-comments">
+                <button class="btn secondary" id="loadMoreComments" style="display: none;">
+                    Voir plus de réactions
+                </button>
+            </div>
+        </section>
+    </div>
+
+    <script type="module" src="script.js"></script>
+</body>
+</html>
